@@ -1,0 +1,35 @@
+{
+  "name": "tower-defense-multiplayer",
+  "version": "1.0.0",
+  "description": "Un juego Tower Defense multijugador desplegable en GitHub Pages",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "build": "echo 'No build step required for vanilla JS'",
+    "deploy": "echo 'Deploy to GitHub Pages through repository settings'"
+  },
+  "keywords": [
+    "tower-defense",
+    "game",
+    "html5",
+    "canvas",
+    "javascript",
+    "multiplayer",
+    "websocket",
+    "github-pages"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/td_web.git"
+  },
+  "homepage": "https://tu-usuario.github.io/td_web",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "serve": "^14.0.0"
+  }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower Defense Multijugador</title>
+    
+    <!-- Meta tags for SEO and social sharing -->
+    <meta name="description" content="Juego Tower Defense multijugador con 3 tipos de torres: flecha, bomba e hielo. ¡Defiende tu base y juega con amigos!">
+    <meta name="keywords" content="tower defense, juego, multijugador, estrategia, torres, defensas">
+    <meta name="author" content="Tower Defense Game">
+    
+    <!-- Open Graph tags for social sharing -->
+    <meta property="og:title" content="Tower Defense Multijugador">
+    <meta property="og:description" content="Juego Tower Defense multijugador con 3 tipos de torres. ¡Defiende tu base!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tu-usuario.github.io/td_web">
+    
+    <!-- Twitter Card tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tower Defense Multijugador">
+    <meta name="twitter:description" content="Juego Tower Defense multijugador con 3 tipos de torres">
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#764ba2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TD Multi">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzFfMSkiLz4KPHBhdGggZD0iTTE2IDhMMTAgMTRIMTNWMTZIMTlWMTRIMjJMMTYgOFoiIGZpbGw9IiNGRkYiLz4KPHBhdGggZD0iTTEwIDE4SDIyVjI0SDEwVjE4WiIgZmlsbD0iI0ZGRiIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDBfbGluZWFyXzFfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iMzIiIHkyPSIzMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjNjY3RUVBIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc2NEJBMiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="ui">
+            <div id="gameTitle">
+                <h1>🏰 Tower Defense</h1>
+                <div id="connectionStatus">🔴 Desconectado</div>
+            </div>
+            
+            <div id="gameStats">
+                <div class="stat">
+                    <span>💰 Oro: </span>
+                    <span id="gold">100</span>
+                </div>
+                <div class="stat">
+                    <span>❤️ Vida: </span>
+                    <span id="health">20</span>
+                </div>
+                <div class="stat">
+                    <span>🌊 Oleada: </span>
+                    <span id="wave">1</span>
+                </div>
+                <div class="stat">
+                    <span>👥 Jugadores: </span>
+                    <span id="playerCount">1</span>
+                </div>
+            </div>
+
+            <div id="towerShop">
+                <h3>🏗️ Torres</h3>
+                <div class="tower-buttons">
+                    <button id="arrowTower" class="tower-btn" data-type="arrow" data-cost="25">
+                        <div class="tower-icon">🏹</div>
+                        <div class="tower-name">Flecha</div>
+                        <div class="tower-cost">25💰</div>
+                    </button>
+                    <button id="bombTower" class="tower-btn" data-type="bomb" data-cost="50">
+                        <div class="tower-icon">💣</div>
+                        <div class="tower-name">Bomba</div>
+                        <div class="tower-cost">50💰</div>
+                    </button>
+                    <button id="iceTower" class="tower-btn" data-type="ice" data-cost="40">
+                        <div class="tower-icon">❄️</div>
+                        <div class="tower-name">Hielo</div>
+                        <div class="tower-cost">40💰</div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="gameControls">
+                <button id="startWave" class="control-btn">🚀 Iniciar Oleada</button>
+                <button id="pauseGame" class="control-btn">⏸️ Pausar</button>
+                <button id="resetGame" class="control-btn">🔄 Reiniciar</button>
+            </div>
+
+            <div id="multiplayer">
+                <h3>🌐 Multijugador</h3>
+                <input type="text" id="playerName" placeholder="Tu nombre" maxlength="15">
+                <button id="connectBtn" class="control-btn">🔗 Conectar</button>
+                <div id="chatContainer">
+                    <div id="chatMessages"></div>
+                    <input type="text" id="chatInput" placeholder="Mensaje..." maxlength="100">
+                </div>
+            </div>
+        </div>
+
+        <div id="gameArea">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div id="selectedTowerInfo"></div>
+        </div>
+    </div>
+
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h2>🎮 Juego Terminado</h2>
+            <p id="gameOverText"></p>
+            <button id="restartBtn" class="control-btn">🔄 Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+    <script src="js/towers.js"></script>
+    <script src="js/enemies.js"></script>
+    <script src="js/multiplayer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
